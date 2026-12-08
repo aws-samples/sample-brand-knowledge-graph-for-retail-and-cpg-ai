@@ -376,7 +376,7 @@ garments worn in new looks against the lookbook's:
    runtime, then
    `GET …/lake/ask?id=&session_id=` → `lakehouse.poll` → `{task: poll}` in the same session). `lake_agent.run` starts
    the S3 Tables MCP server read-only (runtime: `python -c LAUNCH` from the zip, kept per session;
-   outside the runtime `uvx --overrides lake_overrides.txt --from awslabs.s3-tables-mcp-server==0.1.1`) and runs
+   outside the runtime `uvx --overrides lake_overrides.txt --from 'awslabs.s3-tables-mcp-server>=0.1.1,<0.2'`) and runs
    `mcp_agent.tool_loop`, which offers `query_database` with only `query`, fills in warehouse / namespace / uri, guards for one
    read-only SELECT and reads Daft's error from the server's log. Once done, `trends.lake_poll`
    counts the groups in its rows again (`groups_from_rows`, the same code as method 1)

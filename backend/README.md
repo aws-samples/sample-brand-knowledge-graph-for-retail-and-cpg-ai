@@ -39,20 +39,22 @@ is what the tests use.
 
 ## Dependencies and deployment packages
 
-The runtime dependencies are `boto3` and `rdflib` (`pyproject.toml`). The Lambda zip vendors
-rdflib, pyparsing and boto3 with its dependencies: the 9 pins of `lambda-requirements.in`, resolved
-with hashes into `lambda-requirements.txt`, which `infra/lib/bundling.ts` installs with
-`--require-hashes` (CPython 3.14 x86_64 wheels, no Docker).
+The runtime dependencies are `boto3` and `rdflib` (`pyproject.toml`). Every version in
+`pyproject.toml` and the `.in` files is a minimum, the oldest release the sample is tested with.
+The Lambda zip vendors rdflib, pyparsing and boto3 with its dependencies: the minimums of
+`lambda-requirements.in`, resolved with hashes into `lambda-requirements.txt`, which
+`infra/lib/bundling.ts` installs with `--require-hashes` (CPython 3.15 x86_64 wheels, no Docker).
 
 Deployed, the agents run on Amazon Bedrock AgentCore Runtime from zips of their own: `agentcore/main.py`
-(the query agent) and `agentcore-lake/main.py` (the lake agent), this package and the pinned closure
+(the query agent) and `agentcore-lake/main.py` (the lake agent), this package and the resolved closure
 of the respective `requirements.txt` (AgentCore SDK, ADOT, the MCP server) as Linux arm64 wheels for
-Python 3.14 (`infra/lib/agents.ts`, `--require-hashes` too). Every pinned file carries the hash of
-each wheel it allows, so a package swapped on the index cannot get into a zip. Regenerate the pins
-after changing an `.in` file, and keep boto3 on one version across the three:
+Python 3.14 (`infra/lib/agents.ts`, `--require-hashes` too). Every `requirements.txt` carries the
+hash of each wheel it allows, so a package swapped on the index cannot get into a zip. Regenerate the
+three files together after changing an `.in` file, so the three zips carry one boto3; add `--upgrade`
+to each command to take the newest versions the minimums allow:
 
 ```bash
-uv pip compile lambda-requirements.in --python-version 3.14 --python-platform x86_64-manylinux2014 \
+uv pip compile lambda-requirements.in --python-version 3.15 --python-platform x86_64-manylinux2014 \
   --only-binary :all: --generate-hashes -o lambda-requirements.txt
 cd agentcore && uv pip compile requirements.in --python-version 3.14 \
   --python-platform aarch64-manylinux2014 --only-binary :all: --generate-hashes -o requirements.txt
@@ -63,7 +65,7 @@ cd ../agentcore-lake && uv pip compile requirements.in --override ../src/ontolog
 
 `uvx pip-audit -r <file> --require-hashes --disable-pip` audits a file for known vulnerabilities.
 The lake agent's closure overrides the S3 Tables MCP server's own pins with
-`src/ontology_rag/lake_overrides.txt` (the versions that have arm64 and Python 3.14 wheels); the same
+`src/ontology_rag/lake_overrides.txt` (minimums that have arm64 and Python 3.14 wheels); the same
 file drives `uvx --overrides` when the server runs outside the lake agent's runtime.
 
 ## Layout

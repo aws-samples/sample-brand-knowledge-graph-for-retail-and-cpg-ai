@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import importlib.metadata
 import json
 import os
 import re
@@ -42,7 +43,9 @@ from ontology_rag.vision import ModelInfo
 
 SERVER_PACKAGE = "awslabs.s3-tables-mcp-server"
 SERVER_MODULE = "awslabs.s3_tables_mcp_server"
-SERVER_VERSION = "0.1.1"
+# The server releases this code and lake_overrides.txt are written for: the overrides replace the
+# exact pins of the 0.1 line, so a new minor release is checked before it is allowed.
+SERVER_VERSIONS = ">=0.1.1,<0.2"
 OVERRIDES = Path(__file__).with_name("lake_overrides.txt")
 # Plain-text logging first (MCP SDK 2.x keeps a failed tool's text from the client and logs it on
 # the server's stderr, Rich-formatted by default), and no arguments: read-only mode.
@@ -135,8 +138,8 @@ async def agent_loop(svc, text: str, model: ModelInfo, connect) -> dict:
 # ---------------------------------------------------------------------- 1. the MCP server
 def server_parameters(svc) -> dict:
     """The subprocess: in the lake agent's runtime, this Python and the server installed next to
-    it; outside the runtime, uvx with the server's pinned version and our overrides (an environment of its
-    own). Read-only mode, the region of the table bucket, this process's credentials."""
+    it; outside the runtime, uvx with the server releases we allow and our overrides (an environment of
+    its own). Read-only mode, the region of the table bucket, this process's credentials."""
     env = mcp_agent.subprocess_env(
         svc.settings.region,
         SERVER_MODULE,
@@ -152,7 +155,7 @@ def server_parameters(svc) -> dict:
         "--overrides",
         str(OVERRIDES),
         "--from",
-        f"{SERVER_PACKAGE}=={SERVER_VERSION}",
+        f"{SERVER_PACKAGE}{SERVER_VERSIONS}",
         "python",
         "-c",
         LAUNCH,
@@ -332,9 +335,18 @@ def result(svc, text: str, model: ModelInfo, loop: mcp_agent.Run) -> dict:
     """The same shape as the query agent's result, so the browser shows both the same way."""
     mcp = {
         "server": SERVER_PACKAGE,
-        "version": SERVER_VERSION,
+        "version": server_version(),
         "endpoint": svc.settings.table_bucket_arn,
         "offered_to_model": [TOOL],
         "language": "SQL (Daft)",
     }
     return mcp_agent.agent_result(loop, text, None, model, TOOL, mcp)
+
+
+def server_version() -> str:
+    """The installed release of the server (deployed: the one in the lake agent's runtime), else the
+    releases uvx may pick from."""
+    try:
+        return importlib.metadata.version(SERVER_PACKAGE)
+    except importlib.metadata.PackageNotFoundError:
+        return SERVER_VERSIONS

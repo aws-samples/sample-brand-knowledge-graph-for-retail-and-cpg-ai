@@ -152,7 +152,7 @@ export const DEFS: Record<AgentsMethod, Def<NodeId, AgentsCtx>> = {
       4: (
         <ul>
           <li>
-            The S3 Tables MCP server (<code>awslabs.s3-tables-mcp-server</code> 0.1.1) runs read-only (no <code>--allow-write</code>) as a stdio subprocess. It starts once per session, from the packages installed in the lake agent&apos;s runtime. The server pins exact versions that do not exist for Linux arm64 / Python 3.14, so the runtime&apos;s build overrides them (<code>lake_overrides.txt</code>).
+            The S3 Tables MCP server (<code>awslabs.s3-tables-mcp-server</code>, its 0.1 releases) runs read-only (no <code>--allow-write</code>) as a stdio subprocess. It starts once per session, from the packages installed in the lake agent&apos;s runtime. The server pins exact versions that do not exist for Linux arm64 / Python 3.14, so the runtime&apos;s build overrides them (<code>lake_overrides.txt</code>).
           </li>
           <li>The server offers 16 tools. The model gets one of them, <code>query_database</code>, reduced to its <code>query</code> argument.</li>
         </ul>

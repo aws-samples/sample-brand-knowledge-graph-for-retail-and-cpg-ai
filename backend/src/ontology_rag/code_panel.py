@@ -1166,7 +1166,7 @@ CODE_MARKS.update(
         "k_server": [
             (
                 "model",
-                'f"{SERVER_PACKAGE}=={SERVER_VERSION}",',
+                'f"{SERVER_PACKAGE}{SERVER_VERSIONS}",',
                 None,
                 "outside the runtime: uvx, the server's own environment, on lake_overrides.txt",
             ),

@@ -232,10 +232,10 @@ bucket the sample creates, so option A below is the one built.
 
 What option A requires:
 
-* **The server's pins.** `awslabs.s3-tables-mcp-server` 0.1.1 pins exact versions; its PyIceberg
+* **The server's pins.** `awslabs.s3-tables-mcp-server` (its 0.1 releases) pins exact versions; its PyIceberg
   (0.10.0) has no Linux arm64 wheels and none for Python 3.13+, so it cannot run on AgentCore
   Runtime as published, and its boto3 and MCP SDK pins clash with the rest of the sample. It runs on
-  the versions of `lake_overrides.txt` (PyIceberg 0.12, PyArrow 25, Daft 0.7.26, MCP SDK 2.3):
+  the versions of `lake_overrides.txt` (PyIceberg 0.12, PyArrow 25, Daft 0.7.26, MCP SDK 2.3 or later):
   through `uvx --overrides` outside the runtime, in an environment of its own, and compiled into
   the lake agent's zip when deployed (476 MB unpacked, about 170 MB zipped: within AgentCore's
   750 / 250 MB).

@@ -15,23 +15,22 @@
     "synth": "cdk synth"
   },
   "devDependencies": {
-    "@types/jest": "30.0.0",
-    "@types/node": "22.20.4",
-    "aws-cdk": "2.1145.0",
-    "cdk-nag": "3.0.2",
-    "jest": "30.5.2",
-    "ts-jest": "29.4.14",
-    "ts-node": "10.9.2",
-    "typescript": "5.7.3"
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.4",
+    "aws-cdk": "^2.1145.0",
+    "cdk-nag": "^3.0.2",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
   },
   "dependencies": {
-    "aws-cdk-lib": "2.273.0",
-    "constructs": "10.8.1",
-    "source-map-support": "0.5.21"
+    "aws-cdk-lib": "^2.276.0",
+    "constructs": "^10.8.1",
+    "source-map-support": "^0.5.21"
   },
   "overrides": {
-    "@istanbuljs/load-nyc-config": {
-      "js-yaml": "4.3.2"
-    }
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.10"
   }
 }

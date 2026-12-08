@@ -72,7 +72,7 @@ def status(svc) -> dict:
         "host": host,
         "runtime_arn": s.lake_runtime_arn or None,
         "server": lake_agent.SERVER_PACKAGE,
-        "server_version": lake_agent.SERVER_VERSION,
+        "server_version": lake_agent.server_version(),
         **tables,
     }
 

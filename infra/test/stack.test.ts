@@ -120,6 +120,21 @@ function requirementPins(file: string): { pins: Record<string, string>; hashed: 
   const names = Object.keys(pins);
   return { pins, hashed: names.length > 0 && names.every((n) => hashes[n] > 0) };
 }
+/** Whether a release such as `2.14.4` meets a requirement such as `>=2.3.0,<3` (the two bounds the
+ * requirement inputs use; plain numeric releases only). */
+function meets(version: string, requirement: string): boolean {
+  const parts = (v: string) => v.split('.').map(Number);
+  const compare = (a: number[], b: number[]) => {
+    for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0);
+    return 0;
+  };
+  return requirement.split(',').every((bound) => {
+    const m = bound.trim().match(/^(>=|<)([0-9.]+)$/);
+    if (!m) throw new Error(`unsupported bound: ${bound}`);
+    const c = compare(parts(version), parts(m[2]));
+    return m[1] === '>=' ? c >= 0 : c < 0;
+  });
+}
 /** The three requirement files the zips are built from (bundling.ts, agents.ts). */
 const AGENT_REQUIREMENTS = 'backend/agentcore/requirements.txt';
 const LAKE_AGENT_REQUIREMENTS = 'backend/agentcore-lake/requirements.txt';
@@ -768,7 +783,7 @@ describe('MultimodalAiKnowledgeGraphStack', () => {
       }
       const { pins, hashed } = requirementPins(AGENT_REQUIREMENTS);
       expect(hashed).toBe(true); // installed with --require-hashes (agents.ts)
-      expect(pins['awslabs-amazon-neptune-mcp-server']).toBe('1.1.1');
+      expect(meets(pins['awslabs-amazon-neptune-mcp-server'], '>=1.1.1')).toBe(true);
       expect(pins.mcp.startsWith('2.')).toBe(true);
       for (const pkg of ['bedrock-agentcore', 'aws-opentelemetry-distro', 'boto3', 'botocore', 'rdflib', 'starlette', 'uvicorn']) {
         expect(pins[pkg]).toBeDefined();
@@ -922,7 +937,7 @@ describe('MultimodalAiKnowledgeGraphStack', () => {
     test('the lake agent zip pins its closure, hashed, with the S3 Tables MCP server on the overrides', () => {
       const { pins, hashed } = requirementPins(LAKE_AGENT_REQUIREMENTS);
       expect(hashed).toBe(true); // installed with --require-hashes (agents.ts)
-      expect(pins['awslabs-s3-tables-mcp-server']).toBe('0.1.1');
+      expect(meets(pins['awslabs-s3-tables-mcp-server'], '>=0.1.1,<0.2')).toBe(true); // lake_agent.SERVER_VERSIONS
       const overrides = fs
         .readFileSync(path.join(REPO_ROOT, 'backend', 'src', 'ontology_rag', 'lake_overrides.txt'), 'utf8')
         .split('\n')
@@ -930,8 +945,8 @@ describe('MultimodalAiKnowledgeGraphStack', () => {
         .filter((l) => l && !l.startsWith('#'));
       expect(overrides.length).toBeGreaterThan(0);
       for (const l of overrides) {
-        const [name, version] = l.split('==');
-        expect(pins[normalized(name.replace(/\[.*\]/, ''))]).toBe(version); // what runs deployed is what runs locally
+        const [, name, requirement] = l.match(/^([A-Za-z0-9._-]+)(?:\[[^\]]*\])?(\S+)$/) ?? [];
+        expect(meets(pins[normalized(name)], requirement)).toBe(true); // what runs deployed is what the local run allows
       }
     });
   });
@@ -1387,10 +1402,10 @@ describe('MultimodalAiKnowledgeGraphStack', () => {
     });
 
     test('the functions run on the latest Python runtime, the one the vendored wheels are built for', () => {
-      expect(LAMBDA_RUNTIME.name).toBe('python3.14');
+      expect(LAMBDA_RUNTIME.name).toBe('python3.15');
       const t = sample;
       for (const fn of Object.values(t.findResources('AWS::Lambda::Function')) as any[]) {
-        if (fn.Properties.Handler.startsWith('ontology_rag.')) expect(fn.Properties.Runtime).toBe('python3.14');
+        if (fn.Properties.Handler.startsWith('ontology_rag.')) expect(fn.Properties.Runtime).toBe('python3.15');
       }
     });
 

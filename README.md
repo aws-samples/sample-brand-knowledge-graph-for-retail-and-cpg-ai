@@ -118,7 +118,7 @@ list of every backend module.
 ## Prerequisites
 
 * Node.js 20 or newer with npm, and Python 3.11 or newer for the tests and the command line. The
-  deployed functions and agents run on Python 3.14.
+  deployed functions run on Python 3.15 and the agents on Python 3.14.
 * [uv](https://docs.astral.sh/uv/), recommended. It builds the Lambda and agent packages from Linux
   wheels without Docker; `pip` works too.
 * AWS CDK v2 (`npx cdk`, installed by `npm ci` in `infra/`) and an account bootstrapped in the

@@ -1,14 +1,16 @@
 # What the query agent (tab 3, tab 6's method 1) needs on Amazon Bedrock AgentCore Runtime
-# (Python 3.14, Linux arm64).
-# requirements.txt is the resolved, pinned closure with hashes the agent zip is built from
+# (Python 3.14, Linux arm64). The versions here are minimums.
+# requirements.txt is the resolved closure with hashes the agent zip is built from
 # (`uv pip install -r requirements.txt --require-hashes`); regenerate it with
-#   uv pip compile requirements.in --override ../otel-overrides.txt --python-version 3.14 \
-#     --python-platform aarch64-manylinux2014 --only-binary :all: --generate-hashes -o requirements.txt
-# (../otel-overrides.txt: the OpenTelemetry patch releases the distro does not pin yet.)
-# Keep boto3 on the version of ../lambda-requirements.in and ../agentcore-lake/requirements.in.
-bedrock-agentcore==1.24.1
-aws-opentelemetry-distro==0.22.0
-awslabs.amazon-neptune-mcp-server==1.1.1
-boto3==1.43.111
+#   uv pip compile requirements.in --python-version 3.14 --python-platform aarch64-manylinux2014 \
+#     --only-binary :all: --generate-hashes -o requirements.txt
+# (add --upgrade to take the newest versions), in the same run as ../lambda-requirements.txt and
+# ../agentcore-lake/requirements.txt, so the three zips carry one boto3.
+bedrock-agentcore>=1.24.1
+# 0.23.0 is the first release that pins OpenTelemetry 1.45.2, which fixes CVE-2026-126360
+# (GHSA-mf5v-w3w3-f6cg: quadratic-time traceparent parsing in the W3C trace-context propagator)
+aws-opentelemetry-distro>=0.23.0
+awslabs.amazon-neptune-mcp-server>=1.1.1
+boto3>=1.43
 # ontology_rag.vision (the model registry) imports owl.py, which needs rdflib
-rdflib==7.6.0
+rdflib>=7.6.0

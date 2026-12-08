@@ -17,15 +17,16 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 
 /**
  * Python of the four Lambda functions, and the wheels the zip is built for. The latest runtime
- * Lambda offers, which every wheel the zip vendors supports (all of them pure Python); the agents
- * run on the same Python on AgentCore Runtime (agents.ts).
+ * Lambda offers, which every wheel the zip vendors supports (all of them pure Python), and the one
+ * cdk-nag's AwsSolutions-L1 asks for; the agents run on Python 3.14 on AgentCore Runtime (agents.ts).
  */
-export const LAMBDA_RUNTIME = lambda.Runtime.PYTHON_3_14;
-export const LAMBDA_PYTHON_VERSION = '3.14';
+export const LAMBDA_RUNTIME = lambda.Runtime.PYTHON_3_15;
+export const LAMBDA_PYTHON_VERSION = '3.15';
 
 /**
  * The packages vendored into the Lambda zip, relative to the repo root: the pinned and hashed
- * dependency closure of the API (`uv pip compile --generate-hashes`, see backend/pyproject.toml):
+ * dependency closure of the API (`uv pip compile --generate-hashes` from the minimums in
+ * backend/lambda-requirements.in):
  * rdflib and pyparsing for the OWL explorer, boto3 with its dependencies because the boto3 that
  * ships with the Lambda runtime varies by Region and over time and tab 3 needs a botocore new
  * enough to have the `s3vectors` client (tab 2 the `bedrock-agentcore` one). No token library: IAM
@@ -117,7 +118,7 @@ function inLambdaZip(parts: string[], isDirectory: boolean): boolean {
 /**
  * Install a hashed requirements file into the bundle with `uv pip install --target` (preferred, no
  * venv needed) or `python3 -m pip install --target`. Both ask for wheels of the Lambda platform
- * (CPython 3.14, manylinux2014 x86_64), so the result is right for the runtime whatever machine
+ * (CPython 3.15, manylinux2014 x86_64), so the result is right for the runtime whatever machine
  * builds the zip: the Lambda zip's packages come as py3-none-any wheels, and an agent's compiled
  * packages as wheels of its platform.
  * --require-hashes makes either installer compare every wheel with the hashes the file records.

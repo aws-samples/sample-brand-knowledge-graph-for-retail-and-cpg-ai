@@ -243,7 +243,7 @@ def test_the_server_runs_through_uvx_locally_and_from_the_zip_on_agentcore(svc, 
     local = lake_agent.server_parameters(svc)
     args = local["args"]
     assert local["command"].endswith("uvx")
-    assert args[args.index("--from") + 1] == "awslabs.s3-tables-mcp-server==0.1.1"
+    assert args[args.index("--from") + 1] == "awslabs.s3-tables-mcp-server>=0.1.1,<0.2"
     assert args[args.index("--overrides") + 1].endswith("lake_overrides.txt")
     assert "--allow-write" not in " ".join(args)  # read-only mode
     assert local["env"]["MCP_SERVER_DISABLE_LOGGING"] == "1"
