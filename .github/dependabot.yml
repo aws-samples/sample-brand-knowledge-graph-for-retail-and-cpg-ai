@@ -1,0 +1,52 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+# Version updates once a month: one pull request for infra/, one for web/ and one for the actions
+# of the CI workflow. Each runs the required "test" check, and a maintainer merges it.
+# - npm: lock files only, within the ranges of package.json, so the minimums stay as they are and a
+#   new major version stays a change of its own (docs/develop.md, "Dependencies").
+# - A release is taken only once it is a week old (cooldown; security updates do not wait).
+# - The Python requirement files are regenerated with the commands in backend/README.md.
+# Security updates for Dependabot alerts arrive as before.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /infra
+    schedule:
+      interval: monthly
+    versioning-strategy: lockfile-only
+    cooldown:
+      default-days: 7
+    groups:
+      infra:
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+      include: scope
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    versioning-strategy: lockfile-only
+    cooldown:
+      default-days: 7
+    groups:
+      web:
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+      include: scope
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+      include: scope

@@ -68,6 +68,11 @@ three requirement files with `--upgrade` ([backend/README.md](../backend/README.
 commands and the audit command), then run `make test`. A new major version (TypeScript 6, Vite 8)
 is a change of its own, made and tested separately.
 
+On GitHub, Dependabot takes the npm and CI part once a month
+([.github/dependabot.yml](../.github/dependabot.yml)): one pull request each for `infra/`, `web/`
+and the actions of the CI workflow, updating the lock files within the ranges and taking a release
+once it is a week old. Its security updates for Dependabot alerts arrive as before.
+
 These constraints stay, each for a compatibility reason:
 
 | Constraint | Where | Why |
