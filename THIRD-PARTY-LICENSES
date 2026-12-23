@@ -160,7 +160,7 @@ daft 0.7.26, Apache-2.0, Eventual Inc., https://github.com/Eventual-Inc/Daft
 fsspec 2026.9.0, BSD-3-Clause, https://github.com/fsspec/filesystem_spec
 mmh3 5.3.2, MIT, https://github.com/hajimes/mmh3
 pyroaring 1.2.0, MIT, https://github.com/Ezibenroc/PyRoaringBitMap
-sqlparse 0.6.0, BSD-3-Clause, https://github.com/andialbrecht/sqlparse
+sqlparse 0.6.1, BSD-3-Clause, https://github.com/andialbrecht/sqlparse
 strictyaml 1.7.3, MIT, https://github.com/crdoconnor/strictyaml
 tenacity 9.2.1, Apache-2.0, https://github.com/jd/tenacity
 tqdm 4.67.3, MPL-2.0 AND MIT, https://github.com/tqdm/tqdm
@@ -249,7 +249,7 @@ pyiceberg and pyarrow (Apache-2.0) with their dependencies; tab 6's S3 Tables MC
 by uvx at run time (the lake agent's packages above); dev: pytest
 (MIT), ruff (MIT).
 
-Node (infra/package.json): aws-cdk-lib 2.278.0 (Apache-2.0), constructs 10.8.1 (Apache-2.0),
+Node (infra/package.json): aws-cdk-lib 2.279.0 (Apache-2.0), constructs 10.8.1 (Apache-2.0),
 source-map-support 0.5.21 (MIT), cdk-nag 3.1.0 (Apache-2.0); build and test tools: aws-cdk 2.1149.0
 (Apache-2.0), typescript 5.9.3 (Apache-2.0), ts-node 10.9.2 (MIT), jest 30.5.2 (MIT), ts-jest 29.4.15 (MIT).
 

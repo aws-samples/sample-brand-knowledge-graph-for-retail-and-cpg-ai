@@ -81,7 +81,7 @@ These constraints stay, each for a compatibility reason:
 | aws-cdk-lib 2.276 or later | `infra/package.json` | the first release that knows Python 3.15, the runtime of the Lambda functions |
 | aws-opentelemetry-distro 0.23 or later | the two agents' `.in` files | the first release that pins the OpenTelemetry fix for CVE-2026-126360 |
 | awslabs.s3-tables-mcp-server 0.1 releases | `agentcore-lake/requirements.in`, `lake_agent.py` | `lake_overrides.txt` replaces the exact pins of this release line |
-| `lake_overrides.txt` | the lake agent | the S3 Tables MCP server pins versions without Linux arm64 or Python 3.14 wheels |
+| `lake_overrides.txt` | the lake agent | the S3 Tables MCP server pins versions without Linux arm64 or Python 3.14 wheels, and sqlparse 0.6.0 with a known advisory (GHSA-xmww-55xg-h3vc) |
 | MCP SDK version 2 | `lake_overrides.txt` | the version the S3 Tables MCP server is written for |
 | glob 14.0.6 and minimatch 11.0.10 or later | `overrides` in `infra/package.json` | jest 30.5 asks for releases with known advisories (GHSA-qxr8-q827-836c and others); the overrides can go once jest asks for fixed ones |
 

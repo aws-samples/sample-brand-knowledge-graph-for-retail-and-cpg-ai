@@ -1,6 +1,7 @@
 # Versions the S3 Tables MCP server (awslabs.s3-tables-mcp-server 0.1) runs with in this sample.
 # The server pins exact versions; pyiceberg 0.10.0 has no Linux arm64 wheels (AgentCore Runtime) and
-# none for Python 3.13+, and boto3 1.42 / mcp 2.0 would clash with the rest of the agent's runtime.
+# none for Python 3.13+, boto3 1.42 / mcp 2.0 would clash with the rest of the agent's runtime, and
+# sqlparse 0.6.0 has a known advisory (GHSA-xmww-55xg-h3vc, fixed in 0.6.1).
 # These lines replace the server's pins with minimums (and keep the MCP SDK on version 2, which the
 # server is written for).
 # Used as `uvx --overrides` locally (lake_agent.server_parameters) and as `uv pip compile --override`
@@ -13,3 +14,4 @@ pydantic>=2.14.0
 pyiceberg>=0.12.0
 pyarrow>=25.0.1
 daft>=0.7.26
+sqlparse>=0.6.1
