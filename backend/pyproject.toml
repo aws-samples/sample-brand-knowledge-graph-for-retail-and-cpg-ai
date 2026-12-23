@@ -18,7 +18,8 @@ dependencies = ["boto3>=1.43", "rdflib>=7.6.0"]
 agent = ["awslabs.amazon-neptune-mcp-server>=1.1.1"]
 # Tab 6's trends method 2 writes the graph into Iceberg tables in an S3 table bucket (lakehouse.py). The
 # S3 Tables MCP server its agent queries them through is not installed here: it pins versions that
-# clash with this package, so it runs in its own environment through uvx (lake_agent.py).
+# clash with this package (and sqlparse 0.6.0, which has a known advisory), so it runs in its own
+# environment through uvx with the versions of src/ontology_rag/lake_overrides.txt (lake_agent.py).
 lake = ["pyiceberg[pyarrow]>=0.12.0", "pyarrow>=25.0.1"]
 dev = ["pytest>=9.1.1", "ruff>=0.17.0"]
 
